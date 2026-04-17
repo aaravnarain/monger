@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="stylesheet" href="https://use.typekit.net/xvk1zlw.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MONGER – Card</title>
+
+  <style>
+    @font-face {
+      font-family: "modesto-text", serif;
+      font-weight: 400;
+      font-style: normal;
+    }
+
+    @font-face {
+      font-family: "GTAlpina";
+      src: url("fonts/Epika_Trial-Light.woff2") format("woff2");
+      font-weight: 400;
+      font-style: normal;
+    }
+
+    @font-face {
+      font-family: "GTAmerica";
+      src: url("fonts/GT-America-Standard-Thin-Trial.woff2") format("woff2");
+      font-weight: 500;
+      font-style: normal;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100%;
+      scroll-behavior: smooth;
+      background: #000;
+    }
+
+    html {
+      scroll-padding-top: 110px;
+    }
+
+    body {
+      font-family: "GTAmerica", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    .site-header {
+      position: fixed;
+      inset: 0 0 auto 0;
+      z-index: 1000;
+      pointer-events: none;
+    }
+
+    .site-header-inner {
+      max-width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px 58px 6px;
+      background: transparent;
+      transition: background 0.25s ease;
+      pointer-events: auto;
+    }
+
+    .site-header.scrolled .site-header-inner {
+      background: rgba(0, 0, 0, 0.96);
+    }
+
+    .logo {
+      font-family: "modesto-text", serif;
+      font-size: 40px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      transform: scaleY(1.1);
+      color: #ffffff;
+      text-decoration: none;
+    }
+
+    .logo:visited {
+      color: #ffffff;
+    }
+
+    .logo-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-mark {
+      height: 80px;
+      width: 80px;
+      object-fit: contain;
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: 24px;
+      margin-top: 4px;
+    }
+
+    .nav-tab {
+      font-family: "GTAlpina", sans-serif;
+      font-size: 17px;
+      padding: 6px 16px;
+      border-radius: 0;
+      border: none;
+      background: #000000;
+      color: #ffffff;
+      cursor: pointer;
+      -webkit-text-stroke: 0.5px #ffffff;
+    }
+
+    .nav-tab-active {
+      background: #000000;
+      color: #ffffff;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    .nav-tab:hover {
+      background: #ffffff;
+      color: #000000;
+      -webkit-text-stroke: 0.5px #000000;
+    }
+
+    .nav-link {
+      text-decoration: none;
+    }
+
+    .card-page {
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 50% 30%, rgba(255,255,255,0.06), transparent 28%),
+        radial-gradient(circle at 50% 55%, rgba(255,255,255,0.03), transparent 40%),
+        #000000;
+    }
+
+    .card-hero {
+      position: relative;
+      min-height: 100vh;
+      padding: 122px 58px 46px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    .card-hero-topline {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: "GTAmerica", sans-serif;
+      font-size: 15px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.62);
+      margin-top: 2px;
+    }
+
+    .card-hero-center {
+      position: relative;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 540px;
+    }
+
+    .card-title-stack {
+      position: absolute;
+      inset: 50% 0 auto 0;
+      transform: translateY(-52%);
+      text-align: center;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .card-title-line {
+      font-family: "GTAlpina", serif;
+      font-size: clamp(72px, 11vw, 180px);
+      line-height: 0.88;
+      letter-spacing: -0.035em;
+      color: #f3f3f3;
+      -webkit-text-stroke: 1.5px #f3f3f3;
+      transform: scaleY(1.07);
+    }
+
+    .card-title-line.dim {
+      color: rgba(255,255,255,0.16);
+      -webkit-text-stroke: 1px rgba(255,255,255,0.16);
+    }
+
+    .card-object-wrap {
+      position: relative;
+      z-index: 3;
+      width: min(36vw, 470px);
+      min-width: 310px;
+      transform: translateY(-6px);
+    }
+
+    .card-object-shadow {
+      position: absolute;
+      left: 10%;
+      right: 10%;
+      bottom: -34px;
+      height: 70px;
+      background: radial-gradient(circle, rgba(255,255,255,0.18) 0%, rgba(255,255,255,0.04) 45%, transparent 76%);
+      filter: blur(16px);
+      z-index: 1;
+    }
+
+    .card-image-shell {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      aspect-ratio: 1.58 / 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform: rotate(-7deg);
+    }
+
+    .card-image {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center center;
+      filter: drop-shadow(0 24px 70px rgba(0, 0, 0, 0.55));
+    }
+
+    .card-hero-bottom {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+      padding-bottom: 18px;
+      z-index: 4;
+    }
+
+    .card-subcopy {
+      font-family: "GTAmerica", sans-serif;
+      font-size: 17px;
+      line-height: 1.3;
+      text-align: center;
+      color: rgba(255,255,255,0.80);
+      max-width: 98ch;
+      padding-bottom: 15px;
+    }
+
+    .card-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .card-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 214px;
+      min-height: 52px;
+      padding: 13px 20px 14px;
+      border: 1px solid rgba(255,255,255,0.82);
+      background: #ffffff;
+      color: #000000;
+      text-decoration: none;
+      font-family: "GTAlpina", serif;
+      font-size: 18px;
+      line-height: 1;
+      cursor: pointer;
+      -webkit-text-stroke: 0.65px #000000;
+    }
+
+    .card-btn:hover {
+      transform: translateY(-1px);
+      background: #000000;
+      color: #ffffff;
+      -webkit-text-stroke: 0.65px #ffffff;
+    }
+
+    .card-btn-secondary {
+      background: rgba(255,255,255,0.04);
+      color: #ffffff;
+      -webkit-text-stroke: 0.65px #ffffff;
+    }
+
+    .card-btn-secondary:hover {
+      background: #ffffff;
+      color: #000000;
+      -webkit-text-stroke: 0.65px #000000;
+    }
+
+    .card-framework {
+      padding: 0 58px 90px;
+    }
+
+    .card-framework-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 30px;
+    }
+
+    .card-framework-block {
+      min-height: 180px;
+      border-top: 1px solid rgba(255,255,255,0.14);
+      padding-top: 18px;
+    }
+
+    .card-framework-label {
+      font-family: "GTAmerica", sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.46);
+      margin-bottom: 10px;
+    }
+
+    .card-framework-heading {
+      font-family: "GTAlpina", serif;
+      font-size: 28px;
+      line-height: 1.04;
+      -webkit-text-stroke: 0.35px #ffffff;
+      margin-bottom: 10px;
+    }
+
+    .card-framework-image {
+      display: block;
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      height: auto;
+      margin: 18px 0 18px;
+      object-fit: cover;
+    }
+
+    .card-framework-copy {
+      font-family: "GTAmerica", sans-serif;
+      font-size: 15px;
+      line-height: 1.35;
+      color: rgba(255,255,255,0.78);
+      max-width: 54ch;
+    }
+
+    .card-eligibility {
+      min-height: 100vh;
+      padding: 120px 58px 110px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .card-eligibility-inner {
+      width: 100%;
+      max-width: 760px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .card-eligibility-heading {
+      font-family: "GTAlpina", serif;
+      font-size: clamp(34px, 4vw, 56px);
+      line-height: 1;
+      -webkit-text-stroke: 0.45px #ffffff;
+      transform: scaleY(1.06);
+      margin-bottom: 0px;
+    }
+
+    .card-eligibility-card-wrap {
+      width: min(32vw, 360px);
+      min-width: 240px;
+      margin-bottom: 0px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .card-eligibility-card-image {
+      display: block;
+      width: 160%;
+      height: auto;
+      object-fit: contain;
+      filter: drop-shadow(0 22px 56px rgba(0, 0, 0, 0.55));
+    }
+
+    .card-eligibility-copy {
+      font-family: "GTAmerica", sans-serif;
+      font-size: 15px;
+      line-height: 1.4;
+      color: rgba(255,255,255,0.72);
+      max-width: 44ch;
+      margin-bottom: 22px;
+    }
+
+    .card-eligibility-status {
+      margin-top: 16px;
+      font-family: "GTAmerica", sans-serif;
+      font-size: 14px;
+      line-height: 1.4;
+      color: rgba(255,255,255,0.82);
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity 0.22s ease, transform 0.22s ease;
+      pointer-events: none;
+    }
+
+    .card-eligibility-status.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .site-footer {
+      width: 100vw;
+      background: #050505;
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 32px 58px 24px;
+      color: #f5f5f5;
+    }
+
+    .site-footer-inner {
+      max-width: 100%;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 48px;
+    }
+
+    .footer-column {
+      flex: 1;
+    }
+
+    .footer-label {
+      font-family: "GTAlpina", serif;
+      font-size: 18px;
+      letter-spacing: 0.06em;
+      -webkit-text-stroke: 0.9px #ffffff;
+      margin-bottom: 10px;
+      transform: scaleY(1.06);
+      opacity: 0.85;
+    }
+
+    .footer-tagline {
+      font-family: "GTAmerica", sans-serif;
+      font-size: 15px;
+      line-height: 1.35;
+      color: #cecece;
+      max-width: 360px;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-family: "GTAmerica", sans-serif;
+      font-size: 15px;
+    }
+
+    .footer-link a,
+    .footer-metadata a,
+    .footer-bottom-links a {
+      color: #ffffff;
+      text-decoration: none;
+    }
+
+    .footer-link a:hover,
+    .footer-metadata a:hover,
+    .footer-bottom-links a:hover {
+      text-decoration: underline;
+    }
+
+    .footer-metadata {
+      font-family: "GTAmerica", sans-serif;
+      font-size: 15px;
+      line-height: 1.4;
+      color: #8d8d8d;
+    }
+
+    .footer-metadata span {
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .footer-bottom-row {
+      margin-top: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: "GTAmerica", sans-serif;
+      font-size: 12px;
+      color: #7a7a7a;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding-top: 10px;
+    }
+
+    .footer-bottom-links {
+      display: flex;
+      gap: 16px;
+    }
+
+    @media (max-width: 1200px) {
+      .card-hero {
+        padding-left: 30px;
+        padding-right: 30px;
+      }
+
+      .card-framework {
+        padding-left: 30px;
+        padding-right: 30px;
+      }
+
+      .card-eligibility {
+        padding: 100px 30px 100px;
+      }
+
+      .card-title-line {
+        font-size: clamp(64px, 12vw, 132px);
+      }
+
+      .card-object-wrap {
+        width: min(50vw, 430px);
+      }
+
+      .card-eligibility-card-wrap {
+        width: min(42vw, 320px);
+      }
+    }
+
+    @media (max-width: 900px) {
+      .site-header-inner {
+        padding: 10px 20px;
+      }
+
+      .nav-tabs {
+        gap: 10px;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+      }
+
+      .nav-tab {
+        font-size: 15px;
+        padding: 6px 10px;
+      }
+
+      .logo {
+        font-size: 34px;
+      }
+
+      .logo-mark {
+        width: 64px;
+        height: 64px;
+      }
+
+      .card-hero {
+        padding: 104px 20px 34px;
+      }
+
+      .card-hero-center {
+        min-height: 430px;
+      }
+
+      .card-title-stack {
+        transform: translateY(-55%);
+      }
+
+      .card-title-line {
+        font-size: clamp(54px, 15vw, 92px);
+        line-height: 0.9;
+      }
+
+      .card-object-wrap {
+        width: min(86vw, 390px);
+        min-width: 0;
+      }
+
+      .card-image-shell {
+        width: 100%;
+      }
+
+      .card-subcopy {
+        font-size: 14px;
+      }
+
+      .card-btn {
+        min-width: 100%;
+      }
+
+      .card-framework {
+        padding: 0 20px 72px;
+      }
+
+      .card-framework-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .card-eligibility {
+        min-height: 100vh;
+        padding: 92px 20px 82px;
+      }
+
+      .card-eligibility-card-wrap {
+        width: min(72vw, 300px);
+        min-width: 0;
+      }
+
+      .site-footer {
+        padding: 24px 24px 20px;
+      }
+
+      .site-footer-inner {
+        flex-direction: column;
+        gap: 24px;
+      }
+
+      .footer-bottom-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+      }
+
+      .footer-bottom-links {
+        flex-direction: column;
+        gap: 6px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <div class="logo-wrap">
+        <a href="index.html" class="logo">MONGER</a>
+        <a href="index.html" class="logo-image-link">
+          <img src="media/MONGERWHITELOGO1.png" alt="Monger logo mark" class="logo-mark">
+        </a>
+      </div>
+
+      <div class="nav-tabs">
+        <a href="speculate.html" class="nav-link"><button class="nav-tab">Speculate</button></a>
+        <a href="card.html" class="nav-link"><button class="nav-tab nav-tab-active">Monger Card</button></a>
+        <a href="profile.html" class="nav-link"><button class="nav-tab">Profile</button></a>
+      </div>
+    </div>
+  </header>
+
+  <main class="card-page">
+    <section class="card-hero">
+      <div class="card-hero-topline">Insider Card Tier</div>
+
+      <div class="card-hero-center">
+        <div class="card-title-stack" aria-hidden="true">
+          <div class="card-title-line">Where Your Score</div>
+          <div class="card-title-line dim">.</div>
+          <div class="card-title-line">Becomes Access</div>
+        </div>
+
+        <div class="card-object-wrap">
+          <div class="card-object-shadow"></div>
+
+          <div class="card-image-shell">
+            <img src="media/mongercard4web.png" alt="Monger Insider Card" class="card-image">
+          </div>
+        </div>
+      </div>
+
+      <div class="card-hero-bottom">
+        <p class="card-subcopy">
+          Basic members see the story after it spreads. Card members see it while it still has value. The Insider Card is issued to members whose accuracy record qualifies them for early access, expanded context, and preferential consideration wherever Monger scores are recognized.
+        </p>
+
+        <div class="card-actions">
+          <a href="#card-benefits" class="card-btn card-btn-secondary">View benefits</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="card-framework" id="card-benefits">
+      <div class="card-framework-grid">
+        <div class="card-framework-block">
+          <div class="card-framework-label">Benefits</div>
+          <div class="card-framework-heading">Early access to live rumors</div>
+          <img src="media/Screenshot 2026-02-25 at 5.35.png" alt="Early access to live rumors" class="card-framework-image">
+          <div class="card-framework-copy">
+            Access the story while it’s still volatile, not after it settles. <br>Early visibility lets you move before the crowd.
+          </div>
+        </div>
+
+        <div class="card-framework-block">
+          <div class="card-framework-label">Benefits</div>
+          <div class="card-framework-heading">Full source trail and context</div>
+          <img src="media/Screenshot 2026-03-01 at 7.04.png" alt="Full source trail and context" class="card-framework-image">
+          <div class="card-framework-copy">
+            Context isn’t public by default. As a Card member, you <br>see the source trail that basic members never do.
+          </div>
+        </div>
+
+        <div class="card-framework-block">
+          <div class="card-framework-label">Benefits</div>
+          <div class="card-framework-heading">Preferential access and invitations</div>
+          <img src="media/Screenshot 2026-03-01 at 7.16.png" alt="Preferential access and invitations" class="card-framework-image">
+          <div class="card-framework-copy">
+            Good calls don’t just live on the ledger. They translate <br>into invites, intros, and off‑platform opportunities.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card-eligibility">
+      <div class="card-eligibility-inner">
+        <h2 class="card-eligibility-heading">Check your card eligibility</h2>
+
+        <div class="card-eligibility-card-wrap">
+          <img src="media/mongercard4webstraight.png" alt="Monger Insider Card eligibility preview" class="card-eligibility-card-image">
+        </div>
+
+        <p class="card-eligibility-copy">
+          Submit your profile for review and we’ll determine whether your current score qualifies for Insider Card access.
+        </p>
+
+        <button type="button" class="card-btn" id="eligibilityButton">Check eligibility</button>
+
+        <div class="card-eligibility-status" id="eligibilityStatus" aria-live="polite">
+          Your card eligibility is currently under review. You’ll be contacted soon.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div class="footer-column">
+        <div class="footer-label">Monger</div>
+        <p class="footer-tagline">
+          A speculation layer for unofficial information, translating how rumors travel
+          into scores, card tiers, and tangible treatment in connected spaces.
+        </p>
+      </div>
+
+      <div class="footer-column">
+        <div class="footer-label">Navigate</div>
+        <ul class="footer-links">
+          <li class="footer-link"><a href="speculate.html">Enter the Speculation Market</a></li>
+          <li class="footer-link"><a href="card.html">Review Monger Card tiers</a></li>
+          <li class="footer-link"><a href="profile.html">View member profile</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-column">
+        <div class="footer-label">Governance</div>
+        <div class="footer-metadata">
+          <span>Questions about access or scoring?</span>
+          <span><a href="mailto:support@monger.systems">support@monger.systems</a></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom-row">
+      <span>© 2026 Monger. Informal information, formalized.</span>
+      <div class="footer-bottom-links">
+        <a href="#">Usage Guidelines</a>
+        <a href="#">Score & Access Policy</a>
+        <a href="#">Cookies & Tracking</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const header = document.querySelector('.site-header');
+    const eligibilityButton = document.getElementById('eligibilityButton');
+    const eligibilityStatus = document.getElementById('eligibilityStatus');
+
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 10) {
+        header.classList.add('scrolled');
+      } else {
+        header.classList.remove('scrolled');
+      }
+    });
+
+    eligibilityButton.addEventListener('click', () => {
+      eligibilityStatus.classList.add('is-visible');
+      eligibilityButton.textContent = 'Submitted';
+    });
+  </script>
+</body>
+</html>
